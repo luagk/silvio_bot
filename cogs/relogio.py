@@ -6,7 +6,8 @@ import random
 import datetime
 import pytz
 
-VIDEOS_PATH = "assets/relogio"
+BASE_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+VIDEOS_PATH  = os.path.join(BASE_DIR, "assets", "relogio")
 
 def encontrar_videos_hora(hora):
     """Busca todos vídeos de uma determinada hora."""

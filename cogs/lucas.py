@@ -17,8 +17,12 @@ class LucasCall(commands.Cog, name="Lucas"):
         self.ffmpeg_path = "ffmpeg"  # usa o ffmpeg do sistema (Windows/Mac/Linux)
 
         # Caminho relativo para a pasta de áudio
-        base_path = os.path.dirname(__file__)  # pega a pasta onde este arquivo Python está
-        self.audio_folder = os.path.join(base_path, "assets", "lucas")
+        #base_path = os.path.dirname(__file__)  # pega a pasta onde este arquivo Python está
+        #self.audio_folder = os.path.join(base_path, "assets", "lucas")
+        BASE_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+        self.audio_folder = os.path.join(BASE_DIR, "assets", "lucas")
+
+        
 
         # Teste rápido para ver se a pasta existe
         if not os.path.exists(self.audio_folder):
@@ -29,7 +33,7 @@ class LucasCall(commands.Cog, name="Lucas"):
         await self.bot.wait_until_ready()
         guilds = self.bot.guilds
         for guild in guilds:
-            if not is_func_enabled(guild.id, 'lucassom'):
+            if not is_func_enabled(guild.id, 'lucas'):
                 continue  # Pula esse servidor se estiver desligado!
 
             canais_com_gente = [vc for vc in guild.voice_channels if len(vc.members) > 0]

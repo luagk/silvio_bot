@@ -3,7 +3,8 @@ from discord import app_commands, Interaction
 import random
 import os
 
-FARPAS_PATH = "assets/farpas.txt"
+BASE_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+FARPAS_PATH  = os.path.join(BASE_DIR, "assets", "farpas", "farpas.txt")
 
 def carregar_farpas():
     if not os.path.exists(FARPAS_PATH):

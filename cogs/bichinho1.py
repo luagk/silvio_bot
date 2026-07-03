@@ -6,14 +6,17 @@ import os
 import json
 import datetime
 
-BICHINHO_PATH = "assets/pets/bichinhos.json"
-PETS_PATH = "assets/pets"
-EVENTOS_PATH = "assets/eventos.txt"
-INTERACOES_PATH = "assets/pets/visitas/interacoes_visita.json"
-VISITAS_PATH = "assets/pets/visitas"
+BASE_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 
-# Pontos de cuidador
-PONTOS_PATH = "assets/pets/pontos.json"
+BICHINHO_PATH = os.path.join(BASE_DIR, "assets", "pets", "bichinhos.json")
+PETS_PATH = os.path.join(BASE_DIR, "assets", "pets")
+EVENTOS_PATH = os.path.join(BASE_DIR, "assets","pets", "eventos.txt")
+
+INTERACOES_PATH = os.path.join(BASE_DIR, "assets", "pets", "visitas", "interacoes_visita.json")
+VISITAS_PATH = os.path.join(BASE_DIR, "assets", "pets", "visitas")
+
+PONTOS_PATH = os.path.join(BASE_DIR, "assets", "pets", "pontos.json")
+
 PONTOS_POR_ACAO = {
     "alimentar": 10,
     "brincar": 10,

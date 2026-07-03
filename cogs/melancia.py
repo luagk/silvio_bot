@@ -4,8 +4,8 @@ import discord
 import os
 import random
 
-# Caminho das imagens
-CAMINHO_MELANCIAS = r"C:\Users\lgomes\Documents\Silvio\assets\Melancias"
+BASE_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+CAMINHO_MELANCIAS = os.path.join(BASE_DIR, "assets", "melancia")
 
 class Melancia(commands.Cog):
     """Solta uma bela melancia, igual o Silvio faria."""

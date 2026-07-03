@@ -6,8 +6,9 @@ import datetime
 import asyncio
 
 JEQUITI_ROLE = "Consultor Jequiti"
-JEQUITI_IMAGES_PATH = "assets/jequiti"
-JEQUITI_COOLDOWN_HOURS = 48  # 2 dias
+BASE_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+JEQUITI_IMAGES_PATH  = os.path.join(BASE_DIR, "assets", "jequiti")
+JEQUITI_COOLDOWN_HOURS = 3  # em horas!! ex: 48 = 2 dias
 
 # Use um arquivo ou banco para guardar a última data, aqui exemplo simples com arquivo
 COOLDOWN_FILE = "jequiti_last_scare.txt"

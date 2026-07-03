@@ -4,7 +4,7 @@ import json
 import os
 
 TOGGLE_FILE = 'toggle_states.json'
-FUNCOES = ['texto', 'invasor', 'lucassom']
+FUNCOES = ['texto', 'invasor', 'lucas']
 
 def carregar_toggle_states():
     if os.path.exists(TOGGLE_FILE):

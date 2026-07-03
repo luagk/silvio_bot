@@ -11,7 +11,8 @@ from discord.ext import commands
 import traceback  # ADICIONADO AQUI
 
 AUDIO_EXTS = (".mp3", ".wav", ".flac", ".m4a", ".ogg")
-SETS_ROOT = os.path.join("assets", "sets")
+BASE_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+SETS_ROOT = os.path.join(BASE_DIR, "assets", "sets")
 FFMPEG_OPTS = {
     "before_options": "-nostdin",
     "options": "-vn"
@@ -21,9 +22,15 @@ def _guess_ffmpeg_path() -> str:
     env = os.getenv("SILVIO_FFMPEG")
     if env and os.path.exists(env):
         return env
-    common = r"C:\lgomes\ffmpeg-7.1.1-essentials_build\bin\ffmpeg.exe" 
-    if os.path.exists(common):
-        return common
+
+    # Caminho comum no Windows
+    common_windows = r"C:\lgomes\ffmpeg-7.1.1-essentials_build\bin\ffmpeg.exe"
+    if os.name == "nt":  # Windows
+        if os.path.exists(common_windows):
+            return common_windows
+        return "ffmpeg"  # fallback para PATH
+
+    # Para Mac/Linux, apenas assume que 'ffmpeg' está no PATH
     return "ffmpeg"
 
 FFMPEG_EXEC = _guess_ffmpeg_path()

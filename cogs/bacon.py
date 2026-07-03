@@ -4,8 +4,8 @@ import discord
 import os
 import random
 
-base_path = os.path.dirname(__file__) 
-BACON_PATH = os.path.join(base_path, "assets", "audio", "bacon.mp4")
+BASE_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+BACON_PATH = os.path.join(BASE_DIR, "assets", "bacon", "bacon.mp4")
 
 FRASES = [
     "Chama o porco da Tele Sena, auditório! 🐷",

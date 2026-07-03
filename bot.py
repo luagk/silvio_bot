@@ -1,9 +1,12 @@
 import discord
 from discord.ext import commands
+import os
 import asyncio
 import random
 from toggle_utils import FUNCOES, toggle_funcao
 from dotenv import load_dotenv
+
+load_dotenv()
 
 if not discord.opus.is_loaded():
     discord.opus.load_opus('/opt/homebrew/lib/libopus.dylib')
@@ -12,33 +15,35 @@ if not discord.opus.is_loaded():
 intents = discord.Intents.default()
 intents.message_content = True
 intents.voice_states = True
+intents.members = True
 
 bot = commands.Bot(command_prefix='!!', intents=intents)
 
 initial_extensions = [
-    'cogs.audio',
+    #'cogs.audio',
     'cogs.texto',
     'cogs.xp',
     'cogs.autoemoji',
-    'cogs.invasor',
+    #'cogs.invasor',
     'cogs.verdadeirofalso',
     'cogs.resolve',
-    'cogs.avatar',
+    #'cogs.avatar',
     'cogs.melancia',
-    'cogs.qualamusica',
-    'cogs.lucassom',
-    'cogs.casosfamilia',
+    'cogs.qual_musica',
+    #'cogs.lucas',
+    'cogs.casos_familia',
     'cogs.mencao',
     'cogs.farpas',
-    'cogs.avatarsbt',
-    'cogs.silviohora',
+    #'cogs.avatarsbt',
+    'cogs.relogio',
     'cogs.bacon',
     'cogs.bichinho1',
-    'cogs.avisos',
+    #'cogs.avisos',
     'cogs.jequiti',
     'cogs.troca',
-    'cogs.djset',
-    'cogs.silvioia'
+    'cogs.convoca'
+    #'cogs.djset',
+    #'cogs.silvioia'
 ]
 
 @bot.command()

@@ -2,7 +2,8 @@ from discord.ext import commands
 import random
 import os
 
-FRASES_PATH = "assets/mencao.txt"
+BASE_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+FRASES_PATH  = os.path.join(BASE_DIR, "assets", "mencao", "mencao.txt")
 
 def carregar_frases():
     if not os.path.exists(FRASES_PATH):

@@ -3,7 +3,8 @@ import random
 import asyncio
 import os
 
-ARQUIVO_MUSICAS = "assets/musicas.txt"
+BASE_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+ARQUIVO_MUSICAS = os.path.join(BASE_DIR, "assets", "qual_musica", "musicas.txt")
 
 def carregar_perguntas():
     perguntas = []
